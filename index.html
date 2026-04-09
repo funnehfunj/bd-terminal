@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CRITICAL_SYSTEM_OVERRIDE</title>
+        <style>
+            body {
+                background-color: #0a0a0a;
+                color: #33ff00;
+                font-family: 'Courier New', Courier, monospace;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
+            }
+
+            body::before {
+                content: " ";
+                display: block;
+                position: absolute;
+                top: 0; left: 0; bottom: 0; right: 0;
+                background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                            linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+                z-index: 2;
+                background-size: 100% 2px, 3px 100%;
+                pointer-events: none;
+            }
+
+            #terminal {
+                width: 80%;
+                max-width: 800px;
+                height: 60vh;
+                background: rgba(0, 0, 0, 0.9);
+                padding: 20px;
+                border: 1px solid #33ff00;
+                box-shadow: 0 0 15px rgba(51, 255, 0, 0.2);
+                position: relative;
+                z-index: 1;
+                overflow-y: auto;
+            }
+
+            #history {
+                white-space: pre-wrap;
+                margin-bottom: 10px;
+                line-height: 1.4;
+            }
+
+            .input-line {
+                display: flex;
+                align-items: center;
+            }
+
+            .prompt {
+                color: #33ff00;
+                margin-right: 10px;
+                white-space: nowrap;
+            }
+
+            input {
+                background: transparent;
+                border: none;
+                color: #33ff00;
+                font-family: inherit;
+                font-size: inherit;
+                outline: none;
+                width: 100%;
+            }
+
+            .cursor {
+                display: inline-block;
+                width: 10px;
+                height: 18px;
+                background: #33ff00;
+                animation: blink 1s infinite;
+                vertical-align: middle;
+            }
+
+            @keyframes blink {
+                0%, 49% { opacity: 1; }
+                50%, 100% { opacity: 0; }
+            }
+        </style>
+    </head>
+    <body>
+
+        <canvas id="matrix-canvas" style="position:fixed; top:0; left:0; z-index:-1;"></canvas>
+
+        <div id="terminal">
+            <div id="history"></div>
+            <div class="input-line">
+                <span class="prompt">klei@birthday-pc:~$</span>
+                <input type="text" id="command-input" autofocus autocomplete="off" spellcheck="false">
+            </div>
+        </div>
+
+        <script>
+
+            /* DEV NOTE: Happy Birthday, Klei!
+                    SECRET COMMAND: shkruaj 'sudo-gift' ne terminal.
+                */
+
+            const input = document.getElementById('command-input');
+            const history = document.getElementById('history');
+
+            const bootSequence = [
+                "SYSTEM CHECK: OK",
+                "CONNECTING TO CORE_NEURAL_NET...",
+                "USER IDENTIFIED: KLEI",
+                "ACCESS LEVEL: DEVELOPER",
+                "------------------------------",
+                "WELCOME BACK, KLEI.",
+                "Type 'help' to begin.",
+                "PRESS 'ENTER' TO CONTINUE.",
+            ];
+
+            let delay = 0;
+            bootSequence.forEach((line) => {
+                setTimeout(() => {
+                    printToHistory(line);
+                }, delay);
+                delay += 600;
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const cmd = input.value;
+                    printToHistory(`<span class="prompt">klei@birthday-pc:~$</span> ${cmd}`);
+                    processCommand(cmd.toLowerCase().trim());
+                    input.value = '';
+                    const term = document.getElementById('terminal');
+                    term.scrollTop = term.scrollHeight;
+                }
+            });
+
+            function printToHistory(text) {
+                const line = document.createElement('div');
+                line.innerHTML = text;
+                history.appendChild(line);
+            }
+
+            function processCommand(cmd) {
+                let response = "";
+                
+                switch(cmd) {
+                    case 'help':
+                        response = "AVAILABLE COMMANDS:\n [whoami] [decrypt] [system-status]";
+                        break;
+                    case 'whoami':
+                        response = "USER: Grejs :)\nROLE: toujours correcte\nACCESS LEVEL: DEVELOPER";
+                        break;
+                    case 'system-status':
+                        response = "SYSTEM STATUS: Healthy\nCPU: 15%\nMEMORY: 45%\nDISK: 30%\nNETWORK: STABLE\nALL SYSTEMS FUNCTIONAL\n-------------------------------\nMOOD: Birthday\nENERGY: 10000%\nHAVE A GREAT DAY, KLEI!";
+                        break;
+                    case 'decrypt':
+                        response = "DECRYPTING...\nERROR: ENCRYPTION DETECTED\nACCESS DENIED\nEnter decryption key (Hint: Bindju...)";
+                        break;
+                    case 'presorit':
+                        response = "DECRYPTING...\nACCESS GRANTED\nSECRET MESSAGE: Happy Birthday, Klei! 🎉🎂";
+                        break;
+                    case 'Presorit':
+                        response = "DECRYPTING...\nACCESS GRANTED\nSECRET MESSAGE: Happy Birthday, Klei! 🎉🎂";
+                        break;
+                    case 'PRESORIT':
+                        response = "DECRYPTING...\nACCESS GRANTED\nSECRET MESSAGE: Happy Birthday, Klei! 🎉🎂";
+                        break;
+                    case 'Profesorit':
+                        response = "DECRYPTING...\nACCESS GRANTED\nSECRET MESSAGE: Happy Birthday, Klei! 🎉🎂";
+                        break;
+                    case 'PROFESORIT':
+                        response = "DECRYPTING...\nACCESS GRANTED\nSECRET MESSAGE: Happy Birthday, Klei! 🎉🎂";
+                        break;
+                    case 'profesorit':
+                        response = "DECRYPTING...\nACCESS GRANTED\nSECRET MESSAGE: Happy Birthday, Klei! 🎉🎂";
+                        break;
+                    case 'sudo-gift':
+                        response = "SUDO ACCESS GRANTED\nSECRET MESSAGE: E di qe eshte dhurate koti, por nuk dija fare cfare te te blija 😔.\nJam shume e lumtur qe te kam ne klase dhe qe te kam shok. Shpresoj te te plotesohet cdo deshire dhe te arrish cdo qellim, sepse e meriton.\n\nHape ne nje faqe te re: https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+                        break;
+                    default:
+                        response = `COMMAND NOT FOUND: ${cmd}.\nType 'help' for a list of commands.`;
+                }
+                
+                setTimeout(() => {
+                    printToHistory(response);
+                }, 200);
+            }
+
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = "ｦｱｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const charArray = chars.split("");
+
+        const layers = [
+            { fontSize: 25, speed: 1.5, color: "#0F0", opacity: 0.9 }, // Close
+            { fontSize: 15, speed: 1.0, color: "#0A0", opacity: 0.5 }, // Mid
+            { fontSize: 10, speed: 0.5, color: "#050", opacity: 0.2 } // Far
+        ];
+
+        const drops = layers.map(layer => {
+            const columns = canvas.width / layer.fontSize;
+            return new Array(Math.ceil(columns)).fill(1);
+        });
+
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            layers.forEach((layer, layerIdx) => {
+                ctx.fillStyle = layer.color;
+                ctx.font = `${layer.fontSize}px monospace`;
+
+                drops[layerIdx].forEach((y, x) => {
+                    const text = charArray[Math.floor(Math.random() * charArray.length)];
+                    const xPos = x * layer.fontSize;
+                    const yPos = y * layer.fontSize;
+
+                    ctx.globalAlpha = layer.opacity;
+                    ctx.fillText(text, xPos, yPos);
+
+                    if (yPos > canvas.height && Math.random() > 0.975) {
+                        drops[layerIdx][x] = 0;
+                    }
+                    
+                    drops[layerIdx][x] += layer.speed;
+                });
+            });
+        }
+
+        setInterval(draw, 33);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        </script>
+    </body>
+</html>
